@@ -1,94 +1,96 @@
-# VIETNAM GO — BÁO CÁO TÍNH NĂNG & KỊCH BẢN DEMO
+# VIETNAM GO — FEATURE & DEMO BRIEF
+*Cập nhật: 14/12/2026 · Dành cho Quân khi chuẩn bị quay demo*
 
-**Tên đầy đủ:** Vietnam Go – Ứng dụng cảnh báo sớm và phân luồng giao thông thông minh  
-**Định vị:** Smart Traffic Flow / Demand-aware Mobility  
-**Phạm vi minh họa:** Hành lang Metro số 1, Xa lộ Hà Nội – An Phú – Thủ Thiêm, TP.HCM  
-**Trạng thái:** Web prototype tương tác; số liệu và tác động điều phối đều là mô phỏng.
+## 1. Sản phẩm trong một câu
 
-## 1. Ý tưởng cốt lõi
+**Vietnam Go** là prototype ứng dụng điều phối nhu cầu đi lại: đề xuất phương thức/tuyến phù hợp cho từng người, đồng thời phân bổ nhu cầu giữa các tuyến để tránh tình trạng mọi người cùng dồn vào một con đường.
 
-Vietnam Go không chỉ tìm đường nhanh nhất cho từng cá nhân. Ứng dụng hướng đến việc giúp toàn mạng lưới giao thông vận hành hiệu quả hơn bằng cách tác động đồng thời vào ba quyết định: người dân đi tuyến nào, lựa chọn phương tiện gì, và thông tin dự báo được chuyển đến trung tâm điều hành như thế nào.
+> Quan trọng: bản hiện tại là **prototype tương tác với dữ liệu mô phỏng**, chưa kết nối GPS người dùng, API lịch trình vận tải, camera, trung tâm điều hành hay đèn tín hiệu thật. Khi quay, dùng các từ “mô phỏng”, “đề xuất”, “dự kiến”, “hướng tích hợp”.
 
-Vấn đề được đặt ra là khi mọi người đều tự chọn cùng một tuyến được cho là nhanh nhất, lưu lượng có thể dồn vào một số tuyến và tạo ra điểm nghẽn mới. Vietnam Go minh họa cách phân bổ nhu cầu giữa nhiều tuyến, khuyến khích phương tiện công cộng và cung cấp dữ liệu hỗ trợ điều hành.
+## 2. Kịch bản minh họa thống nhất
 
-## 2. Các nhóm tính năng
+- **Người dùng:** một sinh viên ở Khu đô thị ĐHQG TP.HCM.
+- **Giờ xuất phát:** 07:00, ngày thường.
+- **Điểm đầu:** khu đô thị ĐHQG / khu vực Ga Đại học Quốc Gia.
+- **Điểm cuối:** khu vực Ga Bến Thành, sau đó đi bộ đến phố đi bộ Nguyễn Huệ.
+- **Hai phương án so sánh:** xe máy và Metro số 1 kết hợp chặng tiếp cận/đi bộ; xe buýt gom chỉ được đưa vào nếu xác định được tuyến kết nối phù hợp.
+- **Thời gian trong UI:** 45–60 phút cho xe máy và 40–55 phút cho phương án công cộng là **khoảng giả định minh họa door-to-door**, không phải kết quả đo Google Maps hay ETA trực tiếp. Quân cần nói rõ điều này nếu được hỏi.
 
-### 2.1. Tổng quan giao thông (Overview)
-- Dashboard giới thiệu tình hình giao thông trong kịch bản giờ cao điểm 07:00.
-- Bản đồ mô phỏng hành lang Xa lộ Hà Nội – An Phú – Thủ Thiêm, thể hiện các tuyến và điểm nóng.
-- Các chỉ số minh họa: lưu lượng dự báo, mức tải trung bình, thay đổi thời gian di chuyển và số người chuyển sang Metro.
-- Khối **AI Traffic Insight** diễn giải nguy cơ dồn tải và đưa ra đề xuất phân bổ một phần nhu cầu sang tuyến khác.
-- Nút **Khám phá hành trình** dẫn đến màn hình so sánh phương án di chuyển.
+### Giá vé — phải nói đúng
 
-**Thông điệp khi quay:** “Vietnam Go nhìn bài toán ở cấp độ mạng lưới, thay vì chỉ tối ưu thời gian của một người.”
+- Metro số 1: giá vé lượt được công bố trong khoảng **6.000–20.000 đồng**, tùy cự ly và hình thức thanh toán.
+- Vé tháng Metro dành cho học sinh/sinh viên: **150.000 đồng/30 ngày**. Đây là vé tháng, không được gọi là giá một lượt.
+- Tại ngày 14/12/2026, TP.HCM đang triển khai miễn vé trên **134 tuyến xe buýt** thuộc chương trình đến hết **31/12/2026**. Không được khẳng định mọi tuyến buýt đều miễn phí; cần kiểm tra mã tuyến kết nối cụ thể có thuộc danh sách hay không.
+- Không dùng con số “18.000đ cho toàn bộ Metro + buýt” như một giá cố định.
 
-### 2.2. Lộ trình đa phương thức (Multimodal Routes)
-- Kịch bản người dùng: di chuyển từ Khu đô thị ĐHQG TP.HCM đến khu vực trung tâm lúc 07:00.
-- Chuyển đổi giữa hai phương thức: xe máy và Metro kết hợp xe buýt gom.
-- So sánh thời gian, chi phí ước tính và mức phát thải tương đối.
-- Ba phương án tuyến A/B/C có mức tải, thời gian và chi phí khác nhau; người xem có thể bấm chọn từng tuyến.
-- Hệ thống nhấn mạnh tuyến được khuyến nghị không nhất thiết là tuyến nhanh nhất cho một cá nhân, mà là phương án phù hợp hơn với trạng thái tải của mạng lưới.
+## 3. Sáu khu vực chức năng
 
-**Thông điệp khi quay:** “Người dùng có thêm lựa chọn phương tiện và thấy được hệ quả của việc chọn từng tuyến.”
+### 3.1 Tổng quan
+Dashboard giới thiệu tình hình giao thông mô phỏng tại hành lang Metro số 1, điểm nóng An Phú, các chỉ số tải và khuyến nghị điều phối. Các con số như lưu lượng dự báo, mức tải và phần trăm cải thiện chỉ là dữ liệu minh họa trong prototype.
 
-### 2.3. Phân tải thông minh (Traffic Distribution)
-- Bản đồ minh họa các tuyến và điểm nóng.
-- Bảng phân bổ thể hiện tỷ lệ người dùng được gợi ý vào từng tuyến.
-- Chỉ số cân bằng mạng lưới (Network Balance Score) dùng để minh họa chất lượng phân bổ.
-- Nút **Chạy mô phỏng** bật/tắt trạng thái mô phỏng để người quay thể hiện đây là một luồng tương tác, không phải ảnh tĩnh.
-- Ý tưởng kỹ thuật: máy chủ ghi nhận số lượng người đã được phân vào từng tuyến, từ đó điều chỉnh khuyến nghị để tránh tất cả người dùng cùng đổ về một tuyến.
+### 3.2 Lộ trình đa phương thức
+Cho người dùng so sánh xe máy với Metro và chặng kết nối. Mục tiêu không chỉ là tìm tuyến nhanh nhất mà còn cân nhắc tải mạng lưới và khả năng chuyển sang giao thông công cộng.
 
-**Thông điệp khi quay:** “Khi một tuyến gần quá tải, hệ thống có thể khuyến nghị một phần nhu cầu sang các tuyến còn khả năng tiếp nhận.”
+### 3.3 Phân tải thông minh
+Mô phỏng việc chia người dùng sang nhiều tuyến theo tỷ lệ. Đây là cách minh họa tư duy **system-optimal routing**: tránh việc mọi người cùng nhận một khuyến nghị giống nhau và tạo điểm nghẽn mới.
 
-### 2.4. An toàn hành trình (Journey Safety)
-- Cảnh báo các khu vực/nút giao có rủi ro trong hành trình minh họa.
-- Nhắc người dùng chú ý phương tiện cắt ngang, điểm giao cắt và khu vực đông người đi bộ.
-- Thẻ nhắc nhở tuân thủ tín hiệu đèn giao thông; không khẳng định mức phạt cụ thể nếu chưa đối chiếu văn bản pháp luật hiện hành.
-- Định hướng an toàn khi dùng xe máy: cảnh báo trực quan, không gây xao nhãng; cơ chế khóa thao tác khi xe đang chạy là yêu cầu thiết kế cần được kiểm chứng khi triển khai thực tế.
+### 3.4 An toàn hành trình
+Hiển thị cảnh báo điểm giao cắt và nhắc nhở an toàn. Nội dung cảnh báo trong demo là minh họa, không phải cảnh báo tai nạn/thời tiết theo thời gian thực.
 
-**Thông điệp khi quay:** “Điều phối thông minh phải đi cùng an toàn, không khuyến khích người lái thao tác điện thoại khi đang di chuyển.”
+### 3.5 Go Rewards
+Minh họa điểm thưởng cho lựa chọn di chuyển xanh và hành vi tuân thủ gợi ý điều phối. Chưa tích hợp hệ thống tích điểm hoặc tài khoản thực.
 
-### 2.5. Go Rewards
-- Điểm thưởng minh họa cho các hành vi tích cực: đi theo tuyến điều phối, sử dụng Metro/xe buýt và tuân thủ an toàn.
-- Hồ sơ điểm và cấp độ người dùng.
-- Thẻ **Vietnam Go Recap** tổng hợp hành vi di chuyển xanh để chia sẻ.
+### 3.6 Trung tâm điều hành
+Mô phỏng góc nhìn quản lý: dự báo luồng đến nút giao, gợi ý ưu tiên xe buýt và hiển thị thông tin VMS. Đây là **đề xuất hỗ trợ ra quyết định**, chưa gửi lệnh điều khiển tới đèn tín hiệu thật.
 
-**Thông điệp khi quay:** “Ứng dụng không chỉ cảnh báo mà còn tạo động lực để người dùng duy trì lựa chọn có trách nhiệm.”
+## 4. “Dữ liệu khác” là dữ liệu gì?
 
-### 2.6. Trung tâm điều hành (Traffic Management Center)
-- Dashboard phía cơ quan quản lý với lưu lượng dự báo, chu kỳ đèn mô phỏng, số xe buýt tiếp cận và mức độ ùn tắc.
-- Biểu đồ lưu lượng theo thời gian tại nút An Phú.
-- **Transit Signal Priority (TSP):** minh họa đề xuất ưu tiên tín hiệu cho xe buýt khi tiếp cận nút giao.
-- **Variable Message Sign (VMS):** bảng thông tin điện tử mô phỏng thông điệp điều tiết, ví dụ khuyến nghị tuyến Mai Chí Thọ.
-- Sơ đồ kiến trúc: Người dùng → Ứng dụng/API → Máy chủ phân tải → Trung tâm điều hành → Hạ tầng tín hiệu/ bảng VMS.
+Hai nhóm dữ liệu Quân/Bảo đang nêu là đúng hướng và là dữ liệu nền tảng:
 
-**Thông điệp khi quay:** “Dữ liệu từ phía người dân có thể trở thành đầu vào hỗ trợ dự báo và ra quyết định ở cấp điều hành. TSP và VMS trong bản demo là mô phỏng, chưa kết nối thiết bị thật.”
+1. **Dữ liệu vận tải công cộng:** lịch chạy Metro theo ga/chiều, tần suất, thời gian giữa các ga; mạng lưới xe buýt, mã tuyến, vị trí trạm, lịch chạy, thời gian chờ, điểm trung chuyển, giá vé và điều kiện miễn/giảm vé.
+2. **Dữ liệu vị trí ẩn danh của người dùng:** người dùng tự nguyện chia sẻ vị trí; hệ thống chỉ cần vùng xuất phát–đích hoặc dữ liệu tổng hợp theo ô không gian và khung giờ để ước lượng nhu cầu, không cần hiển thị lịch sử GPS cá nhân.
 
-## 3. Kịch bản demo đề xuất (3–4 phút)
+Để làm đủ chức năng phân tải và trung tâm điều hành, nên bổ sung thêm:
 
-| Thời lượng | Thao tác | Lời dẫn chính |
-|---|---|---|
-| 0:00–0:25 | Mở Tổng quan | Giới thiệu bài toán dồn tải và triết lý tối ưu toàn mạng lưới. |
-| 0:25–0:55 | Chỉ vào bản đồ An Phú và AI Insight | Hệ thống dự báo điểm nóng và gợi ý phân tải. |
-| 0:55–1:35 | Mở Lộ trình, đổi Xe máy/Metro, chọn A/B/C | So sánh phương tiện và tải tuyến, không chỉ nhìn tuyến nhanh nhất. |
-| 1:35–2:10 | Mở Phân tải, bấm Chạy mô phỏng | Giải thích cách chia nhu cầu và cân bằng mạng lưới. |
-| 2:10–2:40 | Mở An toàn và Go Rewards | Cảnh báo an toàn và khuyến khích hành vi tích cực. |
-| 2:40–3:35 | Mở Trung tâm điều hành | Trình bày dự báo, TSP, VMS và kiến trúc hệ thống. |
-| 3:35–3:55 | Trở về Tổng quan hoặc kết bằng logo | “Mỗi lựa chọn cá nhân góp phần tạo nên hiệu quả chung — để đường đông vẫn thông.” |
+3. **Dữ liệu mạng lưới đường:** bản đồ đường, hướng lưu thông, kết nối giữa các đoạn, năng lực/tốc độ tham chiếu.
+4. **Dữ liệu giao thông tổng hợp:** lưu lượng hoặc tốc độ theo đoạn đường, thời điểm ùn tắc, sự cố/đóng đường.
+5. **Dữ liệu nút giao và tín hiệu:** vị trí nút, pha đèn/chu kỳ hiện hành, luồng xe theo hướng, ưu tiên xe buýt (nếu cơ quan quản lý cung cấp).
 
-## 4. Những điểm cần nói chính xác
+### Quy tắc riêng tư cần nêu trong thuyết minh
 
-- Đây là **prototype web tương tác**, chưa phải ứng dụng đang vận hành ngoài thực tế.
-- Các số liệu lưu lượng, thời gian, tỷ lệ phân bổ, điểm thưởng và biểu đồ hiện tại là **dữ liệu mô phỏng** phục vụ trình diễn.
-- Bản đồ là sơ đồ trực quan hóa khu vực, không phải bản đồ định tuyến/GPS trực tiếp.
-- AI Traffic Insight là nội dung minh họa logic khuyến nghị; không nên tuyên bố đã huấn luyện hoặc kết nối mô hình AI giao thông thật nếu nhóm chưa triển khai.
-- TSP, VMS và điều khiển đèn là đề xuất/mô phỏng. Triển khai thực tế cần dữ liệu đầu vào, tích hợp kỹ thuật, phê duyệt và phối hợp với cơ quan có thẩm quyền.
+- Chỉ thu thập vị trí khi người dùng đồng ý và bật chia sẻ.
+- Ưu tiên chuyển tọa độ thành vùng/ô lưới và tổng hợp theo khung giờ.
+- Không hiển thị tên, số điện thoại, tài khoản hoặc đường đi GPS của từng cá nhân trên màn hình điều hành.
+- Giới hạn quyền truy cập, thời gian lưu và mục đích sử dụng; cho phép người dùng tắt chia sẻ vị trí.
+- Nếu chưa có dữ liệu thật, phải ghi rõ dữ liệu demo là dữ liệu giả lập.
 
-## 5. Checklist trước khi quay
+## 5. Nguồn dữ liệu tham khảo để ghi trong hồ sơ
 
-- [ ] Mở trang ở độ phân giải 1920×1080 hoặc 1600×900; zoom trình duyệt 90–100%.
-- [ ] Đóng các tab và thông báo không liên quan.
-- [ ] Quay thử đường dẫn Tổng quan → Lộ trình → Phân tải → An toàn → Rewards → Trung tâm điều hành.
-- [ ] Bấm thử nút Khám phá hành trình, đổi phương thức, chọn tuyến và nút Chạy mô phỏng.
-- [ ] Không đọc các số mô phỏng như số liệu đo đạc thực tế.
-- [ ] Kết thúc bằng thông điệp “Đường đông vẫn thông”.
+- HURC1 / đơn vị vận hành Metro số 1: lịch chạy, ga, thời gian vận hành.
+- Trung tâm Quản lý giao thông công cộng TP.HCM: dữ liệu tuyến buýt, điểm dừng, lịch chạy, chính sách vé.
+- MultiGo: tham khảo trải nghiệm tra cứu và kết nối phương tiện công cộng; không mặc định rằng nhóm có quyền truy cập API.
+- Cơ quan quản lý giao thông TP.HCM: dữ liệu mạng lưới, lưu lượng, sự cố và tín hiệu giao thông.
+- Dữ liệu vị trí do người dùng Vietnam Go tự nguyện chia sẻ và được ẩn danh/tổng hợp theo thiết kế quyền riêng tư.
+
+## 6. Kịch bản quay đề xuất (3–4 phút)
+
+| Thời lượng | Thao tác / lời dẫn |
+|---|---|
+| 0:00–0:25 | Mở Tổng quan: “Vietnam Go không chỉ tìm đường nhanh nhất cho một cá nhân; hệ thống hướng tới phân bổ nhu cầu để mạng lưới vận hành cân bằng hơn.” |
+| 0:25–1:15 | Vào Lộ trình: kể tình huống sinh viên ĐHQG đi Nguyễn Huệ lúc 07:00; chuyển Xe máy / Metro; giải thích thời gian là khoảng giả định door-to-door, giá vé Metro và vé tháng SV. |
+| 1:15–1:55 | Chọn phương án Metro + kết nối; chỉ ra các nguồn dữ liệu cần có: lịch Metro, tuyến buýt, vị trí ẩn danh và mạng lưới đường. |
+| 1:55–2:30 | Vào Phân tải: chỉ tỷ lệ phân bổ A/B/C, giải thích vì sao không dồn mọi người vào tuyến ngắn nhất. |
+| 2:30–2:55 | Vào An toàn và Rewards: nói rõ đây là luồng minh họa. |
+| 2:55–3:40 | Vào Trung tâm điều hành: dự báo, đề xuất ưu tiên xe buýt, VMS; nhấn mạnh đây là mô phỏng/hướng tích hợp, không điều khiển đèn thật. |
+| 3:40–4:00 | Kết: “Vietnam Go kết nối quyết định của người đi đường với mục tiêu tối ưu toàn mạng lưới — đường đông vẫn thông.” |
+
+## 7. Câu trả lời ngắn nếu giám khảo hỏi dữ liệu
+
+“Ở giai đoạn prototype, nhóm sử dụng dữ liệu mô phỏng để kiểm chứng luồng trải nghiệm và logic điều phối. Khi pilot, hệ thống cần kết nối lịch vận hành Metro, mạng lưới và lịch xe buýt, dữ liệu giao thông tổng hợp từ cơ quan quản lý, cùng dữ liệu vị trí do người dùng tự nguyện chia sẻ và được ẩn danh. Dữ liệu định danh cá nhân không được đưa lên dashboard điều hành.”
+
+## 8. Nguồn tham khảo công khai (đối chiếu ngày 14/12/2026)
+
+- Metro số 1, thời gian toàn tuyến khoảng 29 phút và giá vé: https://www.hcmcpv.org.vn/tin-tuc/metro-ben-thanh-suoi-tien-dat-gan-19-trieu-khach-vuot-ke-hoach-sau-mot-nam-1491941052
+- Vé tháng Metro học sinh/sinh viên 150.000đ/30 ngày: https://hcmcpv.org.vn/tin-tuc/tim-kiem/t%C3%B9-ngay-21-1-2025-metro-s%C3%B3-1-ch%C3%ADnh-th%C3%BAc-thu-ph%C3%AD-voi-nhieu-loai-ve-va-phuong-thuc-thanh-toan-l-1491933370
+- Chính sách miễn vé 134 tuyến xe buýt đến hết năm 2026: https://en.sggp.org.vn/hcmc-to-roll-out-free-bus-fares-on-134-urban-routes-from-july-1-post127530.html
+- Hướng dẫn xác minh lượt đi xe buýt miễn phí: https://news.tuoitre.vn/explainer-why-bus-riders-in-ho-chi-minh-city-still-need-to-tap-id-bank-cards-despite-free-fares-103260713100455397.htm
