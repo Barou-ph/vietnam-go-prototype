@@ -3,3 +3,26 @@
 @media(max-width:1100px){.sidebar{width:220px}.main-area{margin-left:220px;width:calc(100% - 220px)}.content{padding:28px 25px}.topbar{padding:0 25px}.hero-visual{right:-3%}.hero-copy{width:55%}.overview-grid{grid-template-columns:1.3fr 1fr}.metrics-grid{gap:8px}.metric{padding:13px}.metric-value{font-size:21px}}
 @media(max-width:800px){.sidebar{transform:translateX(-100%);transition:.25s;width:260px}.sidebar-open{transform:translateX(0);box-shadow:20px 0 50px #0008}.main-area{margin-left:0;width:100%}.mobile-menu{display:block;color:#9eb3bc}.topbar{height:58px;padding:0 16px}.breadcrumb{margin-right:auto;margin-left:12px}.live-pill{display:none}.content{padding:23px 16px}.page-heading{display:block}.date-chip{display:inline-block;margin-top:13px}.page-heading h1{font-size:24px}.hero-banner{height:300px;padding:24px}.hero-copy{width:75%}.hero-copy h2{font-size:36px}.hero-visual{right:-140px;opacity:.55}.hero-foot{padding:0 20px}.metrics-grid{grid-template-columns:repeat(2,1fr)}.overview-grid,.bottom-grid,.two-col,.distribution-top,.safety-grid,.control-grid{grid-template-columns:1fr}.route-cards,.reward-grid{grid-template-columns:1fr}.route-card{padding:14px}.distribution-score{min-height:260px}.insight-strip{grid-template-columns:1fr}.safety-hero,.rewards-hero,.control-banner{padding:22px;min-height:210px}.safety-radar{position:absolute;right:-35px;opacity:.35}.points-card{width:165px;padding:13px}.points-card>b{font-size:27px}.recap-art{width:140px;opacity:.7}.recap-content{padding:18px}.recap-stats{gap:15px}.flow-nodes{flex-wrap:wrap}.flow-nodes>div{min-width:28%}.flow-nodes>svg{display:none}.allocation-row{grid-template-columns:1.2fr 1.2fr 30px}.allocation-people{display:none}.map-footer{gap:13px}.footer{font-size:6px}.route-map .map-scene{height:250px}}
 @media(max-width:480px){.top-actions{gap:10px}.page-heading h1{font-size:21px}.hero-copy{width:100%}.hero-copy p{max-width:280px}.hero-visual{opacity:.25;right:-190px}.hero-banner{height:310px}.hero-foot{font-size:6px}.metric-value{font-size:20px}.map-footer div b{font-size:8px}.map-footer div small{font-size:6px}.map-footer{gap:10px}.text-action{font-size:8px}.mode-summary b{font-size:13px}.safety-hero h2,.rewards-hero h2,.control-banner h2{font-size:27px}.points-card{position:absolute;right:12px;bottom:12px;width:130px}.rewards-hero{padding-bottom:140px}.recap-art{display:none}.recap-stats{gap:13px}.recap-stats b{font-size:15px}.recap-content h3{font-size:20px}.control-status{position:absolute;right:12px;bottom:12px;opacity:.85}.control-banner{padding-bottom:95px}.allocation-row{gap:8px}.allocation-name b{font-size:8px}.allocation-percent{font-size:10px}}
+
+
+/* Vietnam Go visual refinement — cinematic smart city */
+.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#0d3d42,#0b222c);border:1px solid #38d9bc66;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 28px #36d6b544,inset 0 0 16px #36d6b51c}
+.brand-mark img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 7px #36d6b588)}
+.hero-banner{height:304px;padding-top:27px;padding-bottom:48px;background:radial-gradient(ellipse at 77% 47%,#1b6158 0,#103744 33%,#0b1c29 76%);box-shadow:inset 0 0 70px #36d6b50a,0 16px 45px #0003}
+.hero-copy{width:49%;max-width:560px}
+.hero-copy p{max-width:470px;line-height:1.75;margin-bottom:16px}
+.hero-copy .primary-btn{position:relative;z-index:4;min-height:42px;padding:12px 18px;box-shadow:0 8px 26px #36d6b533}
+.hero-foot{height:32px;z-index:1;background:linear-gradient(90deg,#0b2029aa,#0b202966);}
+.hero-visual{right:6%;filter:drop-shadow(0 0 25px #36d6b51c)}
+.hero-core{animation:core-breathe 4s ease-in-out infinite}
+.orbit-one{animation:orbit-drift 18s linear infinite}
+.orbit-two{animation:orbit-drift 26s linear infinite reverse}
+@keyframes core-breathe{0%,100%{box-shadow:0 0 45px #36d6b566,0 0 0 12px #36d6b51a}50%{box-shadow:0 0 75px #36d6b5aa,0 0 0 20px #36d6b51a}}
+@keyframes orbit-drift{to{transform:rotate(338deg)}}
+.metric,.panel,.route-card{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.metric:hover,.panel:hover{border-color:#2b625f;box-shadow:0 12px 35px #0003}
+.route-card:hover{transform:translateY(-3px)}
+.primary-btn:focus-visible,.outline-btn:focus-visible,.nav-item:focus-visible,button:focus-visible{outline:2px solid #69f1d6;outline-offset:3px}
+.recap-logo img{object-fit:contain;filter:drop-shadow(0 0 18px #36d6b588)}
+@media(max-width:900px){.hero-banner{height:auto;min-height:310px;padding-bottom:52px}.hero-copy{width:65%}.hero-visual{right:-10%;opacity:.55}}
+@media(max-width:640px){.hero-banner{min-height:330px;padding:23px 20px 54px}.hero-copy{width:100%}.hero-copy h2{font-size:35px}.hero-visual{right:-180px;opacity:.28}.hero-foot{padding:0 18px}.content{padding-left:18px;padding-right:18px}}
